@@ -2,7 +2,6 @@ STAG are objects found in stage and room files and are always tied to a layer. T
 
 ```C
 struct STAG {
-  unk1 unk2 posx posy posz sizex sizey sizez event_flag transition_type angle talk_behaviour unk3 name
   int unk1;
   int unk2;
   float posx;
@@ -17,3 +16,24 @@ struct STAG {
   char[8] name;
 }
 ```
+
+unk1 and unk2 are parameters that vary from object to object
+
+Common objects:
+
+## EvntTag
+Tag used to trigger events, the bytes of unk1 mean the following:
+
+1. either 0xFF, 0xFC or 0xFB (purpose unknown)
+2. sceneflag that makes this event trigger active
+3. sceneflag set after the event and also the flag that deactivates the trigger
+4. Index of the event that is triggered
+
+unk2 is always 0xFFFFFFFF
+
+## EvfTag
+Tag used to trigger events but in contrast to EvntTag on the basis of storyflags and not sceneflags.
+1100 0000 0000 0000 0000 0000 0000 0000   bits are always set, probably unused
+0011 1111 1111 1000 0000 0000 0000 0000   storyflag that makes this event trigger active
+0000 0000 0000 0111 1111 1111 0000 0000   storyflag that sets after the event and also deactivates the event
+0000 0000 0000 0000 0000 0000 1111 1111   Index of the event that is triggered
