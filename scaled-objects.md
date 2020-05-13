@@ -22,7 +22,7 @@ struct STAG {
 
 unk1 and unk2 are parameters that vary from object to object
 
-Common objects:
+Common objects by name:
 
 ## EvntTag
 Tag used to trigger events, the bytes of unk1 mean the following:
