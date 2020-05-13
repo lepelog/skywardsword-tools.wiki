@@ -1,3 +1,5 @@
+# STAG
+
 STAG are objects found in stage and room files and are always tied to a layer. Their structure is similar to other objects and they include size information:
 
 ```C
@@ -12,7 +14,8 @@ struct STAG {
   float sizez;
   short unk3;
   short angle;
-  int unk4;
+  short unk4;
+  short id; // only last 10 bits are counting up, has to be unique for objects loaded at once
   char[8] name;
 }
 ```
@@ -38,4 +41,17 @@ Tag used to trigger events but in contrast to EvntTag on the basis of storyflags
 0011 1111 1111 1000 0000 0000 0000 0000   storyflag that makes this event trigger active
 0000 0000 0000 0111 1111 1111 0000 0000   storyflag that sets after the event and also deactivates the event
 0000 0000 0000 0000 0000 0000 1111 1111   Index of the event that is triggered
+```
+
+## SwAreaT
+Tag used to (un)set scene/story flags unconditionally in certain areas, the bytes of unk1 mean the following:
+
+1. always 0xFF
+2. unknown, either 0xFF or 0xFE
+3. unset sceneflag
+4. set sceneflag 
+
+```
+unk3: 0000 0111 1111 1111 set storyflag, other bits are always set and unused
+unk4: 0000 0111 1111 1111 unset storyflag, otherbits are always set and unused
 ```
