@@ -1,5 +1,6 @@
 # OBJ 
 
+```
 struct OBJ {
   int unk1;
   int unk2;
@@ -12,6 +13,7 @@ struct OBJ {
   short id; // only last 10 bits are counting up, has to be unique for objects loaded at once
   char[8] name;
 }
+```
 
 ## Item
 Represents an item laying around in the overworld: rupees, stamina fruits, gratitude crystals  
