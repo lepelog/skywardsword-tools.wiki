@@ -33,7 +33,9 @@ unk2 is always 0xFFFFFFFF
 
 ## EvfTag
 Tag used to trigger events but in contrast to EvntTag on the basis of storyflags and not sceneflags.
+```
 1100 0000 0000 0000 0000 0000 0000 0000   bits are always set, probably unused
 0011 1111 1111 1000 0000 0000 0000 0000   storyflag that makes this event trigger active
 0000 0000 0000 0111 1111 1111 0000 0000   storyflag that sets after the event and also deactivates the event
 0000 0000 0000 0000 0000 0000 1111 1111   Index of the event that is triggered
+```
