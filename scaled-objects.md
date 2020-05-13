@@ -35,7 +35,9 @@ Tag used to trigger events, the bytes of unk1 mean the following:
 unk2 is always 0xFFFFFFFF
 
 ## EvfTag
-Tag used to trigger events but in contrast to EvntTag on the basis of storyflags and not sceneflags.
+Tag used to trigger events but in contrast to EvntTag on the basis of storyflags and not sceneflags.  
+Structure of unk1:
+
 ```
 1100 0000 0000 0000 0000 0000 0000 0000   bits are always set, probably unused
 0011 1111 1111 1000 0000 0000 0000 0000   storyflag that makes this event trigger active
@@ -54,4 +56,27 @@ Tag used to (un)set scene/story flags unconditionally in certain areas, the byte
 ```
 unk3: 0000 0111 1111 1111 set storyflag, other bits are always set and unused
 unk4: 0000 0111 1111 1111 unset storyflag, otherbits are always set and unused
+```
+
+## DieTag
+Tag used to set a sceneflag on enemy defeat  
+Structure of unk1:
+
+```
+0000 0000 0000 0000 0000 1111 1111 0000 set sceneflag, all other bits are not documented yet
+```
+
+## ScChang
+Loadingzone, usually triggers on the ground in the specified area, but can also trigger in the air, also used for the sand sea docks. For loadingzones, that change their destination over time the game uses multiple loadinzone on top of each other and storyflags to only enable the right one (examples boko base, groose CS in faron)  
+Bytes structure of unk1:
+
+1. sceneflag used to activate the loadingzone
+2. unknown
+3. unknown
+4. exit index (SCEN), where to send link
+
+
+```
+unk3: 0000 0111 1111 1111 storyflag to enable the loadingzone
+unk4: 0000 0111 1111 1111 storyflag to disable the loadingzone
 ```
