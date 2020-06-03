@@ -20,12 +20,34 @@ struct OBJ {
 
 Note that not all bytes are documented yet.
 
+## Barrel
+Barrel
+
+```
+0F F0 00 00    flag for breaking the barrel
+```
+
+## BlsRock
+Bombable rocks
+
+```
+00 00 00 FF   flag if rocks are blown up
+```
+
 ## FrmLand
 Digging spots for the life tree seedling
 
 #### params1
 ```
 00 00 FF 00   flag if seedling is planted/removed (depend on other params)
+```
+
+## HrpHint
+Gossip Stone you can summon
+
+#### params1
+```
+00 00 00 FF   flag if the gossip stone is summoned
 ```
 
 ## Item
@@ -79,10 +101,42 @@ Bird statue you can save at
 00 00 00 FF   Index of the name of overworld bird statues, otherwise 0xFF
 ```
 
+## Soil
+Digging spots
+
+#### params1
+```
+00 00 0F F0   flag for digging
+```
+
+## SwWall
+TODO
+
+#### params1
+```
+00 00 00 FF   flag
+```
+
+## TowerB
+Watchtowers in Eldin
+
+#### params1
+```
+00 00 00 FF   flag if the tower has fallen down, 0xFF means it's already fallen down
+```
+
 ## trolley
 Trolleys in Lanayru you can push down
 
 #### params1
 ```
 00 FF 00 00   flag if trolley is pushed down
+```
+
+## Tubo
+Little pots
+
+#### params1
+```
+00 00 0F F0   flag for breaking pot, it still spawns but doesn't drop an item anymore
 ```
