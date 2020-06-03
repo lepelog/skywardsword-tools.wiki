@@ -23,30 +23,32 @@ Note that not all bytes are documented yet.
 ## FrmLand
 Digging spots for the life tree seedling
 
+#### params1
 ```
 00 00 FF 00   flag if seedling is planted/removed (depend on other params)
 ```
 
-## Log
-Logs in faron woods, which you can push sometimes
-
-```
-00 FF 00 00   flag if log is pushed down, 0xFF means can't move log
-```
-
 ## Item
-Represents an item laying around in the overworld: rupees, stamina fruits, gratitude crystals  
-Structure if params1:
+Represents an item laying around in the overworld: rupees, stamina fruits, gratitude crystals
 
+#### params1
 ```
 00 03 FC 00   sceneflag, set when item collected and makes the item not spawn again
 00 00 00 FF   item id
 ```
 
-## Npc
-There exist a lot of different Npc actors, this pattern has been observed for a lot of actors starting with Npc  
-Structure of unk1:
+## Log
+Logs in faron woods, which you can push sometimes
 
+#### params1
+```
+00 FF 00 00   flag if log is pushed down, 0xFF means can't move log
+```
+
+## Npc
+There exist a lot of different Npc actors, this pattern has been observed for a lot of actors starting with Npc
+
+#### params1
 ```
 FF E0 00 00   storyflag that makes this actor despawn, all bits set means the actor doesn't despawn
 00 1F FC 00   storyflag that makes this actor spawn, all bits set means the actor is always spawned
@@ -62,9 +64,25 @@ first byte of unk3 is the sceneflag that untriggers this event, also set after t
 second byte of unk3 is the sceneflag that triggers this event  
 second byte of angle is the area index where this interaction triggers, 0xFF means it triggers everywhere
 
+## saveObj
+Bird statue you can save at
+
+#### params1
+```
+00 FF 00 00   Index of the SCEN used when going to sky or leaving the dungeon
+00 00 FF 00   Subtype: 0 are Statues to only save at, 1 have a "To the Sky" option and 2 have a Leave Dungeon option
+00 00 00 FF   Flag if statue is checked, with exceptions
+```
+
+#### params2
+```
+00 00 00 FF   Index of the name of overworld bird statues, otherwise 0xFF
+```
+
 ## trolley
 Trolleys in Lanayru you can push down
 
+#### params1
 ```
 00 FF 00 00   flag if trolley is pushed down
 ```
