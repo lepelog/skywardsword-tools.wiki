@@ -1,22 +1,32 @@
-# OBJ 
+# objects
 
-```
-struct OBJ {
-  int32 params1;
-  int32 params2;
+Objects are entries in bzs files to specify actor placements and their params. A few variants of objects exist:
+- OBJS
+- OBJ 
+- DOOR
+- PCAM
+
+```C
+struct STAG {
+  int params1;
+  int params2;
   float posx;
   float posy;
   float posz;
-  short unk1;
-  short angle;
-  short unk2;
-  short unk3; // only last 10 bits are counting up id, has to be unique for objects loaded at once
+  short anglex;
+  short angley;
+  short anglez;
+  short id; // only last 10 bits are counting up, other bits are unknown, has to be unique for objects loaded at once
   char[8] name;
 }
 ```
 
 ### Notation
 `00 03 FC 00` represents the bit mask in hex, it's shifted to the right to get rid of all trailing zeros. So `00 03 FC 00` means `(params1 & 0x0003FC00) >> 10` to get the actual value.
+
+If not mentioned, the structure of params1 is given
+
+## `OBJ `
 
 Note that not all bytes are documented yet.
 
@@ -37,7 +47,6 @@ Bombable rocks
 ## FrmLand
 Digging spots for the life tree seedling
 
-#### params1
 ```
 00 00 FF 00   flag if seedling is planted/removed (depend on other params)
 ```
@@ -45,7 +54,6 @@ Digging spots for the life tree seedling
 ## HrpHint
 Gossip Stone you can summon
 
-#### params1
 ```
 00 00 00 FF   flag if the gossip stone is summoned
 ```
@@ -53,7 +61,6 @@ Gossip Stone you can summon
 ## Item
 Represents an item laying around in the overworld: rupees, stamina fruits, gratitude crystals
 
-#### params1
 ```
 00 03 FC 00   sceneflag, set when item collected and makes the item not spawn again
 00 00 00 FF   item id
@@ -62,7 +69,6 @@ Represents an item laying around in the overworld: rupees, stamina fruits, grati
 ## Log
 Logs in faron woods, which you can push sometimes
 
-#### params1
 ```
 00 FF 00 00   flag if log is pushed down, 0xFF means can't move log
 ```
@@ -70,26 +76,24 @@ Logs in faron woods, which you can push sometimes
 ## Npc
 There exist a lot of different Npc actors, this pattern has been observed for a lot of actors starting with Npc
 
-#### params1
 ```
 FF E0 00 00   storyflag that makes this actor despawn, all bits set means the actor doesn't despawn
 00 1F FC 00   storyflag that makes this actor spawn, all bits set means the actor is always spawned
 ```
 
-note: the actors don't (de)spawn until the area is reloaded
-unk4 specifies the talk action in the event system
+note: the actors don't (de)spawn until the area is reloaded  
+anglez specifies the talk action in the event system
 
 ## NpcTke
 Not a visible Npc but interaction forcing and also triggered by asking fi in specific areas, inherits the (de)spawn behaviour from Npc except it doesn't need a stage reload.
 
-first byte of unk3 is the sceneflag that untriggers this event, also set after the talk action in some cases  
-second byte of unk3 is the sceneflag that triggers this event  
-second byte of angle is the area index where this interaction triggers, 0xFF means it triggers everywhere
+first byte of anglex is the sceneflag that untriggers this event, also set after the talk action in some cases  
+second byte of anglex is the sceneflag that triggers this event  
+second byte of angley is the area index where this interaction triggers, 0xFF means it triggers everywhere
 
 ## saveObj
 Bird statue you can save at
 
-#### params1
 ```
 00 FF 00 00   Index of the SCEN used when going to sky or leaving the dungeon
 00 00 FF 00   Subtype: 0 are Statues to only save at, 1 have a "To the Sky" option and 2 have a Leave Dungeon option
@@ -104,15 +108,13 @@ Bird statue you can save at
 ## Soil
 Digging spots
 
-#### params1
 ```
 00 00 0F F0   flag for digging
 ```
 
 ## SwWall
-TODO
+Wall switches you can hang on or activate with whip
 
-#### params1
 ```
 00 00 00 FF   flag
 ```
@@ -120,15 +122,13 @@ TODO
 ## TowerB
 Watchtowers in Eldin
 
-#### params1
 ```
 00 00 00 FF   flag if the tower has fallen down, 0xFF means it's already fallen down
 ```
 
 ## trolley
-Trolleys in Lanayru you can push down
+Minecarts in Lanayru you can push down
 
-#### params1
 ```
 00 FF 00 00   flag if trolley is pushed down
 ```
@@ -136,7 +136,6 @@ Trolleys in Lanayru you can push down
 ## Tubo
 Little pots
 
-#### params1
 ```
 00 00 0F F0   flag for breaking pot, it still spawns but doesn't drop an item anymore
 ```
