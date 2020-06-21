@@ -4,7 +4,6 @@ Objects are entries in bzs files to specify actor placements and their params. A
 - OBJS
 - OBJ 
 - DOOR
-- PCAM
 
 ```C
 struct STAG {
