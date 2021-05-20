@@ -24,17 +24,17 @@ an existing ghidra database can be found in the #hacking channel of the [Skyward
 18. destructor
 
 ### Object Actors
-19. also init
-20. also init (seems like either both 19 and 20 OR 2 is used as init)
-21. update
-22. update during events (seem to be able to receive event commands)
+19\. also init  
+20\. also init (seems like either both 19 and 20 OR 2 is used as init)  
+21\. update  
+22\. update during events (seem to be able to receive event commands)  
 ...
 
 ### Npc Actors
-38. Event flow action
-48. Event flow check 2 (named "context_related2" in the event files)
-49. Event flow check 3 (named "context_related3" in the event files)
-50. Event flow check 4 (named "context_related4" in the event files)
+38\. Event flow action  
+48\. Event flow check 2 (named "context_related2" in the event files)  
+49\. Event flow check 3 (named "context_related3" in the event files)  
+50\. Event flow check 4 (named "context_related4" in the event files)  
 
 ## Starting with an undocumented actor
 [Actor List](https://github.com/lepelog/skywardsword-tools/blob/master/actor_list.md), `0x80575bc0` contains a pointer to the list of actor profiles, in ghidra at `0x80678368`
