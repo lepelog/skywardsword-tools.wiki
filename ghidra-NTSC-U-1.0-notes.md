@@ -42,3 +42,11 @@ an existing ghidra database can be found in the #hacking channel of the [Skyward
 Then follow the function pointer to the constructor, which calls the alloc function and also constructors for actor superclasses, which makes it easier to start with an initial struct. The vtable is located at 0x60, only the last assignment to it belong to that specific actor, all others reveal class hierarchy with more (potentially abstract) subclasses. Usually, the classname can be found in one of the init functions of the vtable, it has the structure like `dClass_c::m_allocator`, with `dClass_c` being the actual name.
 
 Usually there also belong "Actor States" to that actor, which are constructed in the static init function and also include helpful strings, like `dClass_c::StateID_Wait`
+
+### Colliderflag Stuff
+```
+         0x10 (grab with sword/bug net)
+         0x40 (don't interact with whip)
+   0x80 00 00 (do interact with whip)
+   0x20 00 00 (do not stop beetle)
+```
