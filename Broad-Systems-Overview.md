@@ -40,6 +40,8 @@ The main unit that *does* stuff are actors, which have a pretty simple lifecycle
 - draw (called each frame, responsible for the graphics)
 - destroy (called when the actor is "killed" (when it despawns, it could be a literal kill by the player or something like an item despawning once it has been collected
 
+In extension to the main update function, actors can possibly have a state system that can signify various actions that are reliant on, well, different states. These states usually contain an enter, during, and exit state functions. These states can set corresponding flags, change what happens when being interacted with, set enemy attack pattern related things, etc. These states can either set the next state, or the next state can actually be determined based on other update logic in interacting functions. 
+
 # Code
 The code of the game is organized broadly in the main.dol and several rels. The main.dol is a statically linked binary that's always loaded before the game boots to the same place in memory, there is no operating system, it runs on bare metal. Which means, yes, the HOME pause menu is compiled into every wii game.
 
