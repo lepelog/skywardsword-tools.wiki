@@ -2,6 +2,9 @@ some misc notes that hopefully make it easier to get started with reverse engine
 
 an existing ghidra database can be found in the #hacking channel of the [Skyward Sword Speedrun Discord](https://discord.gg/gBVZvCx)
 
+For lack of a better place atm spreadsheets with resources may be listed below:  
+[ActorLink::ACTIONS](https://docs.google.com/spreadsheets/d/10AGQBWarMXEJ5_Re9Tyj_3ChEy2vMIjp6CRr55QPpSo/edit?usp=sharing) a mapping to `PlayerActions` enum in ghidra. 
+
 # Actor Base Base vtable
 0. null
 1. null
