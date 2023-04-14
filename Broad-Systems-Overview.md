@@ -128,6 +128,7 @@ Actors have to call a function each frame to tell the player actor that they can
 
 # Collision
 ## BgCheck
-This is for collision you can stand on, solid collision like the room you're standing in, actors you can walk on (like levias or the islands in the sky)
+This is for collision you can stand on, solid collision like the room you're standing in, actors you can walk on (like levias or the islands in the sky) This is usually done with the PLC and DZB/KCL Files (Actor and Room respectively). These files provide geometry that contain properties that tell the game how to treat such surfaces. For example, Climbable Vines are done by the wall having a certain collision flag.
+
 ## ColCheck
 System for pushing actors away from each other, handling damage interactions between actors. Basically just look at OoT, the system is pretty much the same (probably)
