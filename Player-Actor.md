@@ -90,3 +90,6 @@ Action Flags Continued (`0x368` offset)
 0x 0000 0002 -> bow camera
 0x 0000 0001 -> unk
 ```
+
+### Models and Such  
+Links Model is comprised of multiple parts. These parts can be seen in initModels, where some will actually be allocated their own dedicated space. Due to the large amount and size it would take up, links animations are split into a separate file, `PLCommonAnime` which can also be seen in `ObjectPack.arc`. This file contains multiple AnmTexPat, AnmTexSrt, and AnmChr that are referenced in certain actions. These files are all seen in the `External` Data folder and must be decompressed in order to be used properly.
