@@ -56,6 +56,22 @@ General purpose archive, just a bunch of files with a directory structure. Is us
 
 Arcs can be compressed, they then have the `.LZ` extension. When an arc is requested from disc, both `X.arc` and `X.arc.LZ` are searched for, with the former having priority. The file is decompressed while being loaded from the disc, so users of the arc don't realize the compression.
 
+# Non-Important File Types
+## Map Files
+### MapGradation.dat
+This is a basic file that contains information on the terrain is displayed on the map. The layout is below:  
+```
+File Header:
+0x00 - char[4]  - Signature ("CSVD")
+0x04 - int      - number of entries
+0x08 - Entry(s) - The list of entries
+
+File Entry: (0x2C)
+0x00 - char[32] - stage name
+0x20 - float    - gradient High
+0x24 - float    - gradient Low
+0x28 - Color    - zoomed-in border outline
+```
 # Actor System
 The main unit that *does* stuff are actors, which have a pretty simple lifecycle:
 - init (also allocate models if necessary, only happens once)
