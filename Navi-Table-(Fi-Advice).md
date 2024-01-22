@@ -97,3 +97,6 @@ The game iterates through this list from the start performing a few checks. It f
 This allows for multiple entries per stage but must be listed in order of precedence with the latest event listed first. If there is no storyflag needed for the area, a value of `0xFFFF` is used to skip the storyflag check and always return the danger entry number.
 
 If the `area_shield_danger` field is not `0xFFFF`, the game will then check to see if your current shield matches the danger to prompt you to equip a different shield. If this value is 0 and you have a wooden shield, `KEN3_200` is usually displayed to tell you your shield can burn, and if this value is 1 and you have an iron shield, `KEN3_201` is usually displayed to tell you it can be electrocuted.
+
+## String Table
+After all entries are placed, all strings are packed as a null-terminated list. You would think this would remove duplicate strings, but it does not, and will gladly write the same string many times.
