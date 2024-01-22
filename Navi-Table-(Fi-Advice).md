@@ -1,7 +1,7 @@
 # Description
 The Navi Table is in the game `System.arc` as `dat\navi_table.dat`.
 
-This could mean Navi as in `Navigation` or a callback to `Navi` from OoT, either interpretation is accurate as Fi is the Navi-like spirit in this game navigating you through the game.
+This could mean Navi as in `Navigation` or a callback to `Navi` from OoT, either interpretation is accurate as Fi is the Navi-like spirit navigating you through the game.
 
 This file provides information on how fi gives you hints/updates throughout the game.
 
@@ -80,7 +80,7 @@ struct AnalysisEntry {
     /* 0x08 */ u8  sutability_percent[4];
     /* 0x0C */ u16 KEN3_sutability_entry_num[4];
     /* 0x14 */ u16 area_shield_danger; // -1-no danger, 0-wooden burns, 1- iron electrifies
-    /* 0x18 */ u16 KEN3_shield_entry_num;
+    /* 0x16 */ u16 KEN3_shield_entry_num;
 };
 ```
 The analysis option provides a multi-part analysis, thus the need for a more complex system. The game will tell you where you are, and what type of threat awaits you in the area based on `KEN3_danger_entry_num`. Fi will then analyze your current equipment deeming it to be of 4 types:
