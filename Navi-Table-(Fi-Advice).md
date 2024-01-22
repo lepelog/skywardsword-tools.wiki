@@ -51,9 +51,9 @@ The game iterates through this list from the start performing a few checks. It f
 
 This allows for multiple entries per stage but must be listed in order of precedence with the latest event listed first. If there is no storyflag needed for the area, a value of `0xFFFF` is used to skip the storyflag check and always return the entry number.
 
-If the Boss Rush storyflag (530) is active, entry `KEN1_37` is instead selected saying the world is built by your memories.
+If the Boss Rush storyflag (530) is active, entry `KEN1_037` is instead selected saying the world is built by your memories.
 
-If there is no entry for the stage you are in, entry `KEN1_31` is instead selected saying there is no information registered in her memory.
+If there is no entry for the stage you are in, entry `KEN1_031` is instead selected saying there is no information registered in her memory.
 ### Objective Entry
 ```C++
 struct ObjectiveEntry {
